@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<!-- © 2026 Karol Niebudek. Wszelkie prawa zastrzeżone. Kopiowanie, zmienianie i rozpowszechnianie tylko za pisemną zgodą autora. -->
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Średnice przewodów grzewczych – Narzędzia projektanta</title>
+<meta name="description" content="Dobór średnicy przewodu z wodą albo glikolem z mocy albo przepływu: prędkość, opór liniowy, cały typoszereg.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/styl.css">
+</head>
+<body>
+<header><h1 data-t="co_tytul"></h1><a href="index.html" data-t="strona"></a></header>
+<div id="szereg" aria-hidden="true"></div>
+<p id="legenda" aria-hidden="true"></p>
+<main>
+<form id="dane" autocomplete="off">
+<h2 data-t="dane"></h2>
+<div class="pole szerokie"><label for="czynnik" data-t="czynnik"></label><select id="czynnik"><option value="woda" data-t="cz_woda"></option><option value="etylenowy" data-t="cz_etylenowy"></option><option value="propylenowy" data-t="cz_propylenowy"></option></select></div>
+<div class="pole" id="w-stezenie"><label for="stezenie" data-t="stezenie"></label><select id="stezenie"></select><span>% obj.</span></div>
+<p class="podpowiedz" id="w-podpowiedz-s" data-t="stezenie_podpowiedz"></p>
+<div class="wybor">
+<label><input type="radio" name="tryb" value="moc" checked> <span data-t="tryb_moc"></span></label>
+<label><input type="radio" name="tryb" value="przeplyw"> <span data-t="tryb_przeplyw"></span></label>
+</div>
+<div class="pole" id="w-moc"><label for="moc" data-t="moc"></label><input type="text" inputmode="decimal" id="moc" value="10"><select id="jednostkaMocy" aria-label="Jednostka mocy"><option>kW</option><option>W</option></select></div>
+<div class="pole" id="w-przeplyw"><label for="przeplyw" data-t="przeplyw"></label><input type="text" inputmode="decimal" id="przeplyw" value="860"><select id="jednostka" aria-label="Jednostka przepływu"><option value="kgh">kg/h</option><option value="m3h">m³/h</option><option value="ls">l/s</option></select></div>
+<div class="pole"><label for="tz" data-t="tz"></label><input type="text" id="tz" value="55"><span>°C</span></div>
+<div class="pole"><label for="tp" data-t="tp"></label><input type="text" id="tp" value="45"><span>°C</span></div>
+<p class="podpowiedz" id="w-podpowiedz"></p>
+<div class="pole"><label for="dlugosc" data-t="dlugosc"></label><input type="text" inputmode="decimal" id="dlugosc" value=""><span>m</span></div>
+<h2 data-t="rura_i_limity"></h2>
+<div class="pole szerokie"><label for="material" data-t="material"></label><select id="material"></select></div>
+<div class="pole" id="w-dw"><label for="dw" data-t="dw"></label><input type="text" inputmode="decimal" id="dw" value="20"><span>mm</span></div>
+<div class="pole"><label for="k" data-t="k"></label><input type="text" inputmode="decimal" id="k"><span>mm</span></div>
+<p class="podpowiedz" id="w-podpowiedz-k"></p>
+<div class="pole"><label for="vmax" data-t="vmax"></label><input type="text" inputmode="decimal" id="vmax" value="0,5"><span>m/s</span></div>
+<div class="pole"><label for="rmax" data-t="rmax"></label><input type="text" inputmode="decimal" id="rmax" value="100"><span>Pa/m</span></div>
+<p class="podpowiedz" data-t="limity_podpowiedz"></p>
+<button type="button" id="domyslne" data-t="domyslne"></button>
+</form>
+<section id="prawa">
+<p id="nieaktualne" class="blad" data-t="nieaktualne" hidden></p>
+<div class="wynik" id="wynik"></div>
+<div id="uwaga"></div>
+<div id="wyniki">
+<div id="wykres" aria-hidden="true"></div>
+<div class="przewijanie">
+<table>
+<thead><tr><th data-t="kol_rura"></th><th data-t="kol_dw" class="dw"></th><th data-t="kol_v"></th><th data-t="kol_r"></th><th data-t="kol_dp" class="dp"></th><th data-t="kol_re" class="re"></th><th data-t="kol_uwagi" class="uwagi"></th></tr></thead>
+<tbody id="tabela"></tbody>
+</table>
+</div>
+<details>
+<summary data-t="obliczenia"></summary>
+<div id="obliczenia"></div>
+</details>
+</div>
+<p class="nota" data-t="nota"></p>
+</section>
+</main>
+<footer data-t="stopka"></footer>
+<div id="pasekWyniku" aria-hidden="true"></div>
+<div id="oglos" class="niewidoczne" role="status"></div>
+<script src="js/teksty.js"></script>
+<script src="js/hydraulika.js"></script>
+<script src="js/plyny.js"></script>
+<script src="js/rury.js"></script>
+<script src="js/szereg.js"></script>
+<script src="js/wykres.js"></script>
+<script src="js/srednice-co.js"></script>
+</body>
+</html>

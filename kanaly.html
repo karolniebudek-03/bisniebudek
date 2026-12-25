@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<!-- 2026 Karol Niebudek. Wszelkie prawa zastrzeżone. Kopiowanie, zmienianie i rozpowszechnianie tylko za pisemną zgodą autora. -->
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wymiary przewodów wentylacyjnych – Narzędzia projektanta</title>
+<meta name="description" content="Prędkość i opór liniowy w kanale okrągłym albo prostokątnym, dobór średnicy z typoszeregu, okrągły zamiennik kanału prostokątnego.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/styl.css">
+</head>
+<body class="kanaly">
+<header><h1 data-t="ka_tytul"></h1><a href="index.html" data-t="strona"></a></header>
+<div id="szereg" aria-hidden="true"></div>
+<p id="legenda" aria-hidden="true"></p>
+<main>
+<form id="dane" autocomplete="off">
+<h2 data-t="ka_dane"></h2>
+<div class="pole" id="w-przeplyw"><label for="przeplyw" data-t="ka_strumien"></label><input type="text" inputmode="decimal" id="przeplyw" value="500"><select id="jednostka" aria-label="Jednostka strumienia"><option value="m3h">m³/h</option><option value="m3s">m³/s</option><option value="ls">l/s</option></select></div>
+<div class="pole"><label for="temp" data-t="ka_temp"></label><input type="text" id="temp" value="20"><span>°C</span></div>
+<div class="pole"><label for="dlugosc" data-t="dlugosc"></label><input type="text" inputmode="decimal" id="dlugosc" value=""><span>m</span></div>
+<h2 data-t="ka_kanal"></h2>
+<div class="wybor">
+<label><input type="radio" name="ksztalt" value="o" checked> <span data-t="ka_okragly"></span></label>
+<label><input type="radio" name="ksztalt" value="p"> <span data-t="ka_prostokatny"></span></label>
+</div>
+<div class="pole wymiar"><label for="a" data-t="ka_a"></label><input type="text" inputmode="decimal" id="a" value="250"><span class="typowe"><span>mm</span><select id="a-typowe" aria-label="Typowe wymiary boku a"></select></span></div>
+<div class="pole wymiar"><label for="b" data-t="ka_b"></label><input type="text" inputmode="decimal" id="b" value="200"><span class="typowe"><span>mm</span><select id="b-typowe" aria-label="Typowe wymiary boku b"></select></span></div>
+<p class="podpowiedz wymiar" data-t="ka_na_wymiar"></p>
+<div class="pole szerokie"><label for="szeregi" data-t="ka_szereg"></label><select id="szeregi"></select></div>
+<div class="pole szerokie"><label for="material" data-t="ka_material"></label><select id="material"></select></div>
+<div class="pole"><label for="k" data-t="k"></label><input type="text" inputmode="decimal" id="k"><span>mm</span></div>
+<p class="podpowiedz" id="w-podpowiedz-k" data-t="ka_k_wlasna"></p>
+<div class="pole"><label for="vmax" data-t="vmax"></label><input type="text" inputmode="decimal" id="vmax" value="4"><span>m/s</span></div>
+<div class="pole"><label for="rmax" data-t="rmax"></label><input type="text" inputmode="decimal" id="rmax" value="1"><span>Pa/m</span></div>
+<div class="wybor"><label><input type="checkbox" id="bezR"> <span data-t="ka_bez_r"></span></label></div>
+<p class="podpowiedz" data-t="ka_limity_podpowiedz"></p>
+<button type="button" id="domyslne" data-t="domyslne"></button>
+</form>
+<section id="prawa">
+<p id="nieaktualne" class="blad" data-t="nieaktualne" hidden></p>
+<div class="wynik" id="wynik"></div>
+<div id="uwaga"></div>
+<div id="wyniki">
+<div class="przewijanie">
+<table>
+<thead><tr><th data-t="ka_kol_kanal"></th><th data-t="kol_v"></th><th data-t="kol_r"></th><th data-t="ka_kol_dp" class="dp"></th><th data-t="kol_re" class="re"></th><th data-t="kol_uwagi" class="uwagi"></th></tr></thead>
+<tbody id="tabela"></tbody>
+</table>
+</div>
+<button type="button" id="wszystkie"></button>
+<details>
+<summary data-t="ka_obliczenia"></summary>
+<div id="obliczenia"></div>
+</details>
+</div>
+<p class="nota" data-t="nota"></p>
+</section>
+</main>
+<footer data-t="stopka"></footer>
+<div id="pasekWyniku" aria-hidden="true"></div>
+<div id="oglos" class="niewidoczne" role="status"></div>
+<script src="js/teksty.js"></script>
+<script src="js/hydraulika.js"></script>
+<script src="js/powietrze.js"></script>
+<script src="js/kanaly-dane.js"></script>
+<script src="js/formularz.js"></script>
+<script src="js/przekroje.js"></script>
+<script src="js/kanaly.js"></script>
+</body>
+</html>

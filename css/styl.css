@@ -73,8 +73,22 @@ details { margin: 14px 0 0; } summary { cursor: pointer; font-weight: 600; } #ob
 .strona { grid-column: 1 / -1; max-width: 900px; } .lista td { padding: 9px 12px 9px 6px; vertical-align: top; } .lista td:first-child { width: 38%; font-weight: 600; }
 .niewidoczne { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 #pasekWyniku { display: none; }
+/* kalkulator kanałów: ten sam układ, granat i jasny błękit zamiast bordo i różu */
+.kanaly { --bordo: #1f3d63; --roz: #bcd7ec; --tekst: #121b27; --drugi: #465569; --zolty: #a9cde9; }
+.kanaly input[type=text], .kanaly select { background: #e6eff7; } .kanaly .pole input + select { background: none; }
+.kanaly input[type=text]:hover, .kanaly .szerokie select:hover { background: var(--roz); }
+.kanaly #szereg text.zamala { fill: #c3d6e8; } .kanaly #szereg .opis { font-size: 15px; font-style: italic; }
+.kanal { fill: none; stroke: #fff; stroke-width: 2; } .kanal.dobrana { fill: var(--roz); } .kanal.wieksza { fill: #193250; } .kanal.zamala { stroke: #a9c2da; stroke-width: 1.5; } .kanal.rownowazna { stroke-width: 1.4; stroke-dasharray: 5 4; }
+.wymiarowa, .pomocnicza { fill: none; stroke: #c3d6e8; stroke-width: .8; } .wymiarowa.wewnatrz { stroke: var(--bordo); }
+#szereg .wymiarOpis { font-size: 15px; font-style: italic; } #szereg .wymiarOpis.wewnatrz { fill: var(--bordo); }
+/* „mm” jest zarazem listą wymiarów typowych: prawdziwa lista leży na nim przezroczysta */
+.pole > .typowe { position: relative; } .typowe:hover { background: #e6eff7; } .typowe:focus-within { outline: 2px solid var(--tekst); outline-offset: 2px; }
+.typowe::after { content: ""; pointer-events: none; position: absolute; right: 3px; top: 50%; width: 6px; height: 6px; margin-top: -4px; border: solid var(--tekst); border-width: 0 1.6px 1.6px 0; transform: rotate(45deg) scale(.85); }
+.typowe select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.kanaly #rmax:disabled { background: none; color: transparent; }
+sup { font-size: .7em; line-height: 0; } #tabela tr.podany td { font-weight: 700; } .kanaly .wynik span { font-weight: 400; } .kanaly .wynik span + span { margin-top: 1px; }
 @media (max-width: 1100px) { #wyniki .re { display: none; } main { gap: 0 32px; grid-template-columns: 332px minmax(0, 1fr); } header, main, footer, #szereg, #legenda { padding-left: 18px; padding-right: 18px; } th, td { padding-left: 7px; padding-right: 7px; } .wynik strong { font-size: 27px; } }
-@media (max-width: 660px) { #szereg text { font-size: 14px; } }
+@media (max-width: 660px) { #szereg text { font-size: 14px; } .kanaly #szereg .opis { font-size: 13.5px; } }
 @media (min-width: 620px) and (max-width: 960px) { #dane { columns: 2; column-gap: 40px; } #dane h2:not(:first-child) { break-before: column; margin-top: 0; } .pole, .podpowiedz { break-inside: avoid; } }
 @media (max-width: 960px) {
   main { display: block; } #prawa { margin-top: 24px; } header, main, footer, #szereg, #legenda { padding-left: 12px; padding-right: 12px; } h1 { font-size: 25px; }
@@ -82,7 +96,7 @@ details { margin: 14px 0 0; } summary { cursor: pointer; font-weight: 600; } #ob
   #pasekWyniku.widoczny { display: block; position: fixed; inset: auto 0 0; background: #fff; border-top: 4px solid var(--bordo); padding: 6px 12px; font-size: 16px; } #pasekWyniku strong { display: block; font-size: 18px; }
   footer { padding-bottom: 80px; }
 }
-@media (max-width: 560px) { #wyniki .dw, #wyniki .zdp .uwagi { display: none; } table { font-size: 15.5px; } th, td { padding-left: 4px; padding-right: 4px; } td.uwagi { font-size: 13.5px; } .zdp th { white-space: normal; } .zdp th, .zdp td { padding-left: 2px; padding-right: 3px; } #wyniki .zdp tr.dobrana td:first-child::after { content: " dobrana"; } }
+@media (max-width: 560px) { #wyniki .dw, #wyniki .zdp .uwagi { display: none; } table { font-size: 15.5px; } th, td { padding-left: 4px; padding-right: 4px; } td.uwagi { font-size: 13.5px; } .zdp th { white-space: normal; } .zdp th, .zdp td { padding-left: 2px; padding-right: 3px; } #wyniki .zdp tr.dobrana td:first-child::after { content: " dobrana"; } #wyniki .zdp td[data-rola] { white-space: normal; } #wyniki .zdp td[data-rola]::after { content: " " attr(data-rola); font-size: 13.5px; font-style: italic; font-weight: 400; } }
 @media print {
   @page { size: A4; margin: 12mm; }
   body { font-size: 13px; } h1 { font-size: 24px; } h2 { font-size: 16px; } header { padding-top: 0; padding-bottom: 8px; } main { padding-top: 10px; }

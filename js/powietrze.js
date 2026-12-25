@@ -7,7 +7,7 @@
 })(typeof self !== 'undefined' ? self : this, function (Hydraulika) {
   'use strict';
 
-  const P = 101325, T_MIN = -40, T_MAX = 100;
+  const P = 101325, T_MIN = -40, T_MAX = 100, BOK_MIN = 50, BOK_MAX = 10000;
 
   // Powietrze suche: gęstość z równania stanu gazu, lepkość dynamiczna wg Sutherlanda. Poza zakresem zwraca null.
   function powietrze(t) {
@@ -35,6 +35,28 @@
     return Hydraulika.dobierz(V, srednice.map(d => ({ nazwa: 'Ø' + d, dw: d })), k, w, vMax, RMax);
   }
 
-  return { T_MIN: T_MIN, T_MAX: T_MAX, powietrze: powietrze, srednicaHydrauliczna: srednicaHydrauliczna,
+  // Jeden bok stały, drugi szukany: najmniejszy z szeregu w obu limitach (wybrany: -1, gdy żaden).
+  // minimum – najmniejszy wymiar w pełnych mm: między poprzednim bokiem szeregu a dobranym, a gdy żaden nie pasuje –
+  // powyżej największego, do BOK_MAX. null, gdy wystarcza już najmniejszy bok szeregu albo nie ma go w zakresie.
+  // Prędkość i opór maleją ze wzrostem boku, więc wystarczy połowienie.
+  function dobierzBok(V, staly, boki, k, w, vMax, RMax) {
+    const licz = x => {
+      const p = prostokatny(V, x, staly, k, w);
+      return Object.assign({ bok: x, okV: p.v <= vMax, okR: p.R <= RMax }, p);
+    };
+    const pasuje = x => { const p = licz(x); return p.okV && p.okR; };
+    const wiersze = boki.slice().sort((x, y) => x - y).map(licz), i = wiersze.findIndex(x => x.okV && x.okR);
+    let minimum = null;
+    if (i !== 0) {
+      let za = wiersze[i < 0 ? wiersze.length - 1 : i - 1].bok, ok = i < 0 ? BOK_MAX : wiersze[i].bok;
+      if (i > 0 || pasuje(ok)) {
+        while (ok - za > 1) { const s = Math.floor((za + ok) / 2); if (pasuje(s)) ok = s; else za = s; }
+        minimum = ok;
+      }
+    }
+    return { wiersze: wiersze, wybrany: i, minimum: minimum };
+  }
+
+  return { BOK_MIN: BOK_MIN, BOK_MAX: BOK_MAX, dobierzBok: dobierzBok, T_MIN: T_MIN, T_MAX: T_MAX, powietrze: powietrze, srednicaHydrauliczna: srednicaHydrauliczna,
     srednicaRownowazna: srednicaRownowazna, okragly: okragly, prostokatny: prostokatny, dobierz: dobierz };
 });

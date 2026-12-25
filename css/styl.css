@@ -96,7 +96,7 @@ sup { font-size: .7em; line-height: 0; } #tabela tr.podany td { font-weight: 700
   #pasekWyniku.widoczny { display: block; position: fixed; inset: auto 0 0; background: #fff; border-top: 4px solid var(--bordo); padding: 6px 12px; font-size: 16px; } #pasekWyniku strong { display: block; font-size: 18px; }
   footer { padding-bottom: 80px; }
 }
-@media (max-width: 560px) { #wyniki .dw, #wyniki .zdp .uwagi { display: none; } table { font-size: 15.5px; } th, td { padding-left: 4px; padding-right: 4px; } td.uwagi { font-size: 13.5px; } .zdp th { white-space: normal; } .zdp th, .zdp td { padding-left: 2px; padding-right: 3px; } #wyniki .zdp tr.dobrana td:first-child::after { content: " dobrana"; } #wyniki .zdp td[data-rola] { white-space: normal; } #wyniki .zdp td[data-rola]::after { content: " " attr(data-rola); font-size: 13.5px; font-style: italic; font-weight: 400; } }
+@media (max-width: 560px) { #wyniki .dw, #wyniki .zdp .uwagi { display: none; } table { font-size: 15.5px; } th, td { padding-left: 4px; padding-right: 4px; } td.uwagi { font-size: 13.5px; } .zdp th { white-space: normal; } .zdp th, .zdp td { padding-left: 2px; padding-right: 3px; } #wyniki .zdp tr.dobrana td:first-child::after { content: " dobrana"; } #wyniki .zdp td[data-rola] { white-space: normal; } #wyniki .zdp td[data-rola]::after { content: " " attr(data-rola); font-size: 13.5px; font-style: italic; font-weight: 400; } #wyniki .zdp tr.dobrana td[data-rola]:first-child::after { content: " " attr(data-rola); } }
 @media print {
   @page { size: A4; margin: 12mm; }
   body { font-size: 13px; } h1 { font-size: 24px; } h2 { font-size: 16px; } header { padding-top: 0; padding-bottom: 8px; } main { padding-top: 10px; }

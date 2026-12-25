@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wymiary przewodów wentylacyjnych – Narzędzia projektanta</title>
-<meta name="description" content="Prędkość i opór liniowy w kanale okrągłym albo prostokątnym, dobór średnicy z typoszeregu, okrągły zamiennik kanału prostokątnego.">
+<meta name="description" content="Prędkość i opór liniowy w kanale okrągłym albo prostokątnym, dobór średnicy albo brakującego boku z typoszeregu, okrągły zamiennik kanału prostokątnego.">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="css/styl.css">
 </head>
@@ -24,9 +24,15 @@
 <label><input type="radio" name="ksztalt" value="o" checked> <span data-t="ka_okragly"></span></label>
 <label><input type="radio" name="ksztalt" value="p"> <span data-t="ka_prostokatny"></span></label>
 </div>
-<div class="pole wymiar"><label for="a" data-t="ka_a"></label><input type="text" inputmode="decimal" id="a" value="250"><span class="typowe"><span>mm</span><select id="a-typowe" aria-label="Typowe wymiary boku a"></select></span></div>
-<div class="pole wymiar"><label for="b" data-t="ka_b"></label><input type="text" inputmode="decimal" id="b" value="200"><span class="typowe"><span>mm</span><select id="b-typowe" aria-label="Typowe wymiary boku b"></select></span></div>
-<p class="podpowiedz wymiar" data-t="ka_na_wymiar"></p>
+<div class="wybor wymiar" id="w-szukaj" role="radiogroup" aria-label="Sposób liczenia kanału prostokątnego">
+<label><input type="radio" name="szukaj" value="" checked> <span data-t="ka_sprawdz"></span></label>
+<label><input type="radio" name="szukaj" value="a"> <span data-t="ka_szukaj_a"></span></label>
+<label><input type="radio" name="szukaj" value="b"> <span data-t="ka_szukaj_b"></span></label>
+</div>
+<div class="pole wymiar" id="w-a"><label for="a" data-t="ka_a"></label><input type="text" inputmode="decimal" id="a" value="250"><span class="typowe"><span>mm</span><select id="a-typowe" aria-label="Typowe wymiary boku a"></select></span></div>
+<div class="pole wymiar" id="w-b"><label for="b" data-t="ka_b"></label><input type="text" inputmode="decimal" id="b" value="200"><span class="typowe"><span>mm</span><select id="b-typowe" aria-label="Typowe wymiary boku b"></select></span></div>
+<p class="podpowiedz wymiar" id="w-na-wymiar" data-t="ka_na_wymiar"></p>
+<p class="podpowiedz wymiar" id="w-dobor" data-t="ka_dobor_podpowiedz"></p>
 <div class="pole szerokie"><label for="szeregi" data-t="ka_szereg"></label><select id="szeregi"></select></div>
 <div class="pole szerokie"><label for="material" data-t="ka_material"></label><select id="material"></select></div>
 <div class="pole"><label for="k" data-t="k"></label><input type="text" inputmode="decimal" id="k"><span>mm</span></div>

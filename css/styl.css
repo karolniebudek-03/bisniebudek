@@ -48,6 +48,10 @@ input[aria-invalid=true] { background: var(--zolty) !important; outline: 2px sol
 /* wykres R–G */
 #wykres { margin: 2px 0 16px; min-height: 330px; } #wykres svg { display: block; }
 #wykres text { font-size: 15px; fill: var(--tekst); }
+#wykres .przejscie { fill: #000; opacity: .11; }
+#wykresOpis { display: flex; gap: 8px; align-items: baseline; margin: -8px 0 14px; font-size: 14px; font-style: italic; color: var(--drugi); }
+#wykresOpis[hidden] { display: none; }
+#wykresOpis span:first-child { flex: 0 0 22px; height: 12px; background: #d9d9d9; border: 1px solid #999; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .poza { fill: #fbe8e4; } .ramka { fill: none; stroke: var(--tekst); stroke-width: 2; }
 .s1, .s2, .s3 { stroke: #d08a83; stroke-width: 1; } .s2 { stroke: #e2b3ad; } .s3 { stroke: #efd2ce; }
 .v { fill: none; stroke: var(--drugi); stroke-width: 1; stroke-dasharray: 2 4; } .limit { fill: none; stroke: var(--tekst); stroke-width: 1.8; stroke-dasharray: 9 4; }

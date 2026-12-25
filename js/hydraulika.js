@@ -28,7 +28,7 @@
   function strumienMasy(mocW, dt, cp) { return mocW / (cp * dt); }
 
   // Współczynnik oporów liniowych: Re < 2300 → 64/Re, wyżej Colebrook-White.
-  // Przy Re = 2300 λ skacze o ok. 70 %, dlatego zakres 2000–4000 jest oznaczany jako niepewny.
+  // Przy Re = 2300 λ skacze o ok. 70 %, dlatego zakres 2000–4000 jest zaznaczony na wykresie jako przejściowy.
   function lambda(re, k, d) {
     if (re < 2300) return { lambda: 64 / re, ruch: re < 2000 ? 'laminarny' : 'przejsciowy' };
     let f = 0.02;

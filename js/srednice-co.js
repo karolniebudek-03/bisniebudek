@@ -47,7 +47,9 @@
 
   function liczba(id) {
     const s = zapis(id).replace(',', '.');
-    return /^-?(\d+\.?\d*|\.\d+)$/.test(s) ? Number(s) : NaN;
+    if (!/^-?(\d+\.?\d*|\.\d+)$/.test(s)) return NaN;
+    const x = Number(s);
+    return Math.abs(x) > 1e9 || (x !== 0 && Math.abs(x) < 1e-6) ? NaN : x;
   }
 
   // „1.000”: tysiąc czy jeden? Nie zgadujemy.
@@ -60,7 +62,7 @@
     const ok = !dwuznaczne && warunek(x);
     if (dwuznaczne) {
       bledy[id] = t('blad_tysiace', { tekst: el(id).value.trim(), duza: zapis(id).replace('.', ''), mala: zapis(id).replace('.', ',') });
-    } else if (!ok) bledy[id] = isNaN(x) ? t('blad_liczba') : t(komunikat, dane);
+    } else if (!ok) bledy[id] = !isNaN(x) ? t(komunikat, dane) : t(/^-?[\d.,\s]+$/.test(zapis(id)) ? 'blad_skrajna' : 'blad_liczba');
     return x;
   }
 
@@ -214,7 +216,6 @@
     document.dispatchEvent(new CustomEvent('wynik', { detail: { m, V, rury, k, w, vMax, RMax, wynik, wlasna: !mat, fmtR: x => fmtR(x, RMax), fmtG } }));
 
     // Ostrzeżenia
-    if (pokaz && pokaz.ruch === 'przejsciowy') akapit('uwaga', t('uwaga_re', { re: fmt(pokaz.re, 0) }) + (pokaz.re < 2300 ? t('uwaga_re_opor') : ''));
     if (mat && mat.tMax && Math.max(tz, tp) > mat.tMax) akapit('uwaga', t('uwaga_tmax', { rura: mat.nazwa, t: mat.tMax }));
     const kr = glikol ? Plyny.krzepniecie(czynnik, stezenie) : 0;
     if (glikol && Math.min(tz, tp) - kr < 5) akapit('uwaga', t('uwaga_krzepniecie', { kr: fmt(kr, 1) }));
@@ -227,7 +228,7 @@
       const tr = el('tabela').insertRow(), uwagi = [];
       if (mat && i === wynik.wybrany) { tr.className = 'dobrana'; uwagi.push(t('dobrana')); }
       if (!x.okV || !x.okR) uwagi.push(t(x.okR ? 'ponad_v' : x.okV ? 'ponad_r' : 'ponad_vr'));
-      if (x.ruch !== 'turbulentny') uwagi.push(t(x.ruch));
+      if (x.ruch === 'laminarny') uwagi.push(t(x.ruch));
       komorka(tr, x.rura.nazwa);
       komorka(tr, fmt(x.rura.dw, 1), 'dw');
       komorka(tr, fmtLimit(x.v, 2, vMax), x.okV ? '' : 'ponad');

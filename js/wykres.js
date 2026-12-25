@@ -50,7 +50,15 @@
     el('rect', { x: L, y: G, width: prawy - L, height: dol - G }, '', pole);
     const wPolu = () => el('g', { 'clip-path': 'url(#pole)' });
 
-    // Punkty linii: {x, y, R, re}. Przy Re = 2300 opór skacze, więc linia ma tam przerwę.
+    // Punkty linii: {x, y, R, re}. Przy Re = 2300 opór skacze. Na rysunku (tylko na nim) linia prędkości
+    // biegnie dalej prosto jak w ruchu turbulentnym, aż spotka linię ruchu laminarnego. Nigdy nie leży niżej
+    // niż prawdziwa, więc dobrana średnica nie wypada w polu poza limitami.
+    const wygladz = p => {
+      const j = p.findIndex(q => q.re >= 2300);
+      if (j < 1 || j + 5 >= p.length) return p;
+      const a = p[j], m = (p[j + 5].y - a.y) / (p[j + 5].x - a.x);
+      return p.map((q, i) => i >= j ? q : { x: q.x, re: q.re, R: q.R, y: Math.min(q.y, a.y + m * (q.x - a.x)) });
+    };
     const punkt = (V, dw) => {
       const p = Hydraulika.przewod(V, dw, Math.min(k, dw * 0.05), w);
       return { x: X(V * w.rho * 3600), y: Y(p.R), R: p.R, re: p.re };
@@ -58,14 +66,28 @@
     const predkosc = v => {
       const p = [];
       for (let q = -0.5; q < 4.6; q += 0.01) p.push(punkt(v * Math.PI * pot(2 * q) / 4e6, pot(q)));
-      return p;
+      return wygladz(p);
     };
+    // Linie średnic są poglądowe: proste i równoległe (nachylenie ruchu turbulentnego), każda zaczepiona
+    // w prawdziwej wartości R przy bieżącym przepływie – dzięki temu punkt pracy leży dokładnie na linii.
+    const naRe = (re, dw) => punkt(re * Math.PI * dw / 1000 * w.mu / w.rho / 4, dw);
+    const wzor = wiersze[nr >= 0 ? nr : 0].rura.dw, t1 = naRe(2e4, wzor), t2 = naRe(4e4, wzor);
+    const nachylenie = (t2.y - t1.y) / (t2.x - t1.x);
     const srednica = dw => {
-      const p = [];
-      for (let q = x0; q <= x1 + 0.001; q += 0.01) p.push(punkt(pot(q) / 3600 / w.rho, dw));
+      const zaczep = punkt(Gk / 3600 / w.rho, dw), p = [];
+      for (let q = x0; q <= x1 + 0.001; q += 0.01) {
+        const x = X(pot(q));
+        p.push({ x: x, y: zaczep.y + nachylenie * (x - zaczep.x), re: 4 * pot(q) / 3600 / w.mu / Math.PI / (dw / 1000) });
+      }
       return p;
     };
-    const sciezka = p => p.map((q, i) => (i && (q.re < 2300) === (p[i - 1].re < 2300) ? 'L' : 'M') + q.x.toFixed(1) + ' ' + q.y.toFixed(1)).join('');
+    const sciezka = p => p.map((q, i) => (i ? 'L' : 'M') + q.x.toFixed(1) + ' ' + q.y.toFixed(1)).join('');
+    // Brzegi pola: punkty o Re = 2000 i Re = 4000 dla kolejnych średnic.
+    const brzegRe = re => {
+      const p = [];
+      for (let q = -0.5; q < 4.6; q += 0.05) p.push(punkt(re * Math.PI * pot(q) / 1000 * w.mu / w.rho / 4, pot(q)));
+      return p;
+    };
 
     // ---------- tło: pole poza limitami i siatka ----------
     const granica = predkosc(vMax), yR = Y(RMax);
@@ -87,6 +109,13 @@
       if (j === 1 || krokY > 60) el('path', { d: `M${L} ${y.toFixed(1)}H${prawy}`, class: j === 1 ? 's1' : j === 5 ? 's2' : 's3' }, '', siatka);
       if (j === 1 || (krokY > 60 && (j === 2 || j === 5))) osY.push([r, y, j]);
     }
+
+    const re2 = brzegRe(2000), re4 = brzegRe(4000);
+    el('path', { d: 'M' + re2.concat(re4.slice().reverse()).map(q => q.x.toFixed(1) + ' ' + q.y.toFixed(1)).join('L') + 'Z', class: 'przejscie' }, '', wPolu());
+    document.getElementById('wykresOpis').hidden = !re2.some((a, i) => [0.05, 0.25, 0.5, 0.75, 0.95].some(u => {
+      const x = a.x + u * (re4[i].x - a.x), y = a.y + u * (re4[i].y - a.y);
+      return x > L && x < prawy && y > G && y < dol;
+    }));
 
     // ---------- linie ----------
     const linie = wPolu();
@@ -151,7 +180,6 @@
       const miejsce = (j, linieObce, o) => {
         if (j < 4 || j > p.length - 5) return null;
         const a = p[j - 4], b = p[j + 4];
-        if ((a.re < 2300) !== (b.re < 2300)) return null;
         const kat = Math.atan2(b.y - a.y, b.x - a.x), s = Math.sin(kat), c = Math.cos(kat);
         const n = { x: p[j].x + s * o, y: p[j].y - c * o, hw: hw, hh: hh, kat: kat };
         const zx = hw * Math.abs(c) + hh * Math.abs(s) + 3, zy = hw * Math.abs(s) + hh * Math.abs(c) + 3;
@@ -177,7 +205,7 @@
       zajete.push({ x: L + 9 + b, y: G + 14, hw: b + 4, hh: 10, kat: 0 });
     }
     const wszystkie = [].concat(...kreski), poziom = [];
-    for (let x = L; x <= prawy; x += 3) poziom.push({ x: x, y: yR, re: 1 });
+    for (let x = L; x <= prawy; x += 3) poziom.push({ x: x, y: yR });
     podpisz(t('wykres_r', { r: liczba(RMax) }), 'limitOpis', poziom, przy(poziom, L + 70), 13, [linV.concat(wszystkie), linV, []]);
     podpisz(t('wykres_v', { v: liczba(vMax) }), 'limitOpis', granica, przy(granica, L + 90), 13, [[linR].concat(wszystkie), [linR], []]);
     // Średnice: małe w rzędzie u góry, duże w kolumnie przy prawym brzegu; dobrana wybiera pierwsza.
@@ -185,7 +213,9 @@
       const gora = r.p.findIndex(q => q.y <= G + 40), cel = Math.min(gora < 0 ? r.p.length : gora, przy(r.p, prawy - 32));
       const obce = [linR].concat(linV, ...kreski.filter((_, j) => j !== i));
       const jest = podpisz(r.nazwa, r.wybrana ? 'dnOpis gruby' : 'dnOpis', r.p, cel, 0, [obce, [linR].concat(linV, nr >= 0 && nr !== i ? kreski[nr] : [])]);
-      if (!jest && r.linia) r.linia.remove(); // skrawek w rogu, na którym nie mieści się podpis
+      // Bez podpisu znika tylko krótki skrawek w rogu; dłuższa linia zostaje.
+      const widac = r.p.filter(q => q.x > L && q.x < prawy && q.y > G && q.y < dol);
+      if (!jest && r.linia && (widac.length < 2 || Math.hypot(widac[widac.length - 1].x - widac[0].x, widac[widac.length - 1].y - widac[0].y) < 60)) r.linia.remove();
     });
   }
   document.addEventListener('wynik', e => { dane = e.detail; rysuj(); });

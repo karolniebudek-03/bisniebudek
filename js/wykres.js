@@ -1,4 +1,4 @@
-/* © 2026 Karol Niebudek. Wszelkie prawa zastrzeżone. Kopiowanie, zmienianie i rozpowszechnianie tylko za pisemną zgodą autora. */
+/* 2026 Karol Niebudek. Wszelkie prawa zastrzeżone. Kopiowanie, zmienianie i rozpowszechnianie tylko za pisemną zgodą autora. */
 /* Wykres R–G w siatce logarytmicznej, jak papierowy nomogram: ukośne linie to średnice,
    kreskowane to stała prędkość, różowe pole leży poza limitami, krzyż odczytu to policzona działka. */
 (function () {

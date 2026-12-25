@@ -1,4 +1,4 @@
-/* © 2026 Karol Niebudek. Wszelkie prawa zastrzeżone. Kopiowanie, zmienianie i rozpowszechnianie tylko za pisemną zgodą autora. */
+/* 2026 Karol Niebudek. Wszelkie prawa zastrzeżone. Kopiowanie, zmienianie i rozpowszechnianie tylko za pisemną zgodą autora. */
 /* Czynniki: woda (tablica w hydraulika.js) i mieszanki glikolu etylenowego albo propylenowego z wodą.
    Glikole: współczynniki wielomianów z biblioteki CoolProp (płyny AEG i APG: dane ASHRAE 2001, dopasowanie
    Skovrup 2013), stężenia objętościowe. CoolProp: licencja MIT, pełny tekst w js/LICENSE-CoolProp.txt. */

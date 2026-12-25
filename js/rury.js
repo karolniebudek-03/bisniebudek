@@ -1,4 +1,4 @@
-/* © 2026 Karol Niebudek. Wszelkie prawa zastrzeżone. Kopiowanie, zmienianie i rozpowszechnianie tylko za pisemną zgodą autora. */
+/* 2026 Karol Niebudek. Wszelkie prawa zastrzeżone. Kopiowanie, zmienianie i rozpowszechnianie tylko za pisemną zgodą autora. */
 /* Typoszeregi rur: [średnica zewnętrzna, grubość ścianki] w mm; dw = dz − 2·s.
    tMax – temperatura pracy ciągłej [°C], powyżej której pojawia się uwaga.
    k – chropowatość bezwzględna [mm], w kalkulatorze można ją zmienić. */

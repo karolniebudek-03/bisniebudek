@@ -1,4 +1,4 @@
-/* © 2026 Karol Niebudek. Wszelkie prawa zastrzeżone. Kopiowanie, zmienianie i rozpowszechnianie tylko za pisemną zgodą autora. */
+/* 2026 Karol Niebudek. Wszelkie prawa zastrzeżone. Kopiowanie, zmienianie i rozpowszechnianie tylko za pisemną zgodą autora. */
 /* Cały typoszereg w jednej skali: przekroje stojące na wspólnej linii.
    Pełny otwór = dobrana, przekreślony = ponad limit, pusty = większa niż potrzeba. */
 (function () {

@@ -1,4 +1,4 @@
-/* © 2026 Karol Niebudek. Wszelkie prawa zastrzeżone. Kopiowanie, zmienianie i rozpowszechnianie tylko za pisemną zgodą autora. */
+/* 2026 Karol Niebudek. Wszelkie prawa zastrzeżone. Kopiowanie, zmienianie i rozpowszechnianie tylko za pisemną zgodą autora. */
 /* Hydraulika przewodów wodnych – same obliczenia, bez interfejsu.
    Jednostki wewnątrz modułu: SI (kg/s, m3/s, m, Pa, Pa·s). */
 (function (root, factory) {

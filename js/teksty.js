@@ -1,4 +1,4 @@
-/* © 2026 Karol Niebudek. Wszelkie prawa zastrzeżone. Kopiowanie, zmienianie i rozpowszechnianie tylko za pisemną zgodą autora. */
+/* 2026 Karol Niebudek. Wszelkie prawa zastrzeżone. Kopiowanie, zmienianie i rozpowszechnianie tylko za pisemną zgodą autora. */
 /* Wszystkie napisy strony. Drugi język = drugi obiekt o tych samych kluczach.
    Podkreślnik oznacza indeks dolny: „d_w” → d z małym w na dole. */
 const TEKSTY = {

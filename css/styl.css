@@ -1,4 +1,4 @@
-/* © 2026 Karol Niebudek. Wszelkie prawa zastrzeżone. Kopiowanie, zmienianie i rozpowszechnianie tylko za pisemną zgodą autora. */
+/* 2026 Karol Niebudek. Wszelkie prawa zastrzeżone. Kopiowanie, zmienianie i rozpowszechnianie tylko za pisemną zgodą autora. */
 /* Tablica z podręcznika, druk w dwóch kolorach (czerń i bordo): typoszereg w skali na bordowym pasie, pod nim wykres R–G. */
 @font-face { font-family: "Poltawski Nowy"; src: url(czcionki/PoltawskiNowy.woff) format("woff"); font-weight: 400 700; }
 @font-face { font-family: "Poltawski Nowy"; src: url(czcionki/PoltawskiNowy-Italic.woff) format("woff"); font-weight: 400 700; font-style: italic; }

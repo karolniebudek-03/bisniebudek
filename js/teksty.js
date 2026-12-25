@@ -50,7 +50,7 @@ const TEKSTY = {
     legenda_zamala: 'Przekreślona: ponad limit.',
     legenda_dobrana: 'Wypełniona: dobrana.',
     legenda_wieksza: 'Pusta: większa niż trzeba.',
-    stopka: '© 2026 Karol Niebudek. Wszelkie prawa zastrzeżone. Wersja 0.1 z 24.12.2026.',
+    stopka: 'Wersja 0.1 z 24.12.2026.',
     moc_z_gruntu: 'Dolne źródło: wpisz moc pobieraną z gruntu, P·(1 − 1/COP), a nie moc grzewczą pompy.',
     k_stal: '0,045 mm to nowa rura. Dla starej instalacji przyjmij więcej, np. 0,15 mm.',
     k_wlasna: 'Wpisz chropowatość swojej rury.',

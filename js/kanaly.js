@@ -11,7 +11,7 @@
   const { el, fmt, fmtLimit, czytaj, komorka, akapit } = F;
   const NA_M3H = { m3h: 1, m3s: 3600, ls: 3.6 };
   const ksztalt = () => document.querySelector('input[name=ksztalt]:checked').value;
-  const szukany = () => ksztalt() === 'p' ? document.querySelector('input[name=szukaj]:checked').value : ''; // 'a', 'b' albo '' (oba podane)
+  const szukany = () => ksztalt() === 'p' ? document.querySelector('input[name=szukaj]:checked').value : ''; // 'a', 'b', 'ab' albo '' (oba podane)
   const szereg = () => KANALY.szeregi.find(s => s.id === el('szeregi').value);
   const material = () => KANALY.materialy.find(m => m.id === el('material').value);
   const poPolsku = x => String(x).replace('.', ',');
@@ -52,12 +52,13 @@
 
   let jestWynik = false, wszystkie = false;
   function licz(zdarzenie) {
-    const prost = ksztalt() === 'p', szuk = szukany(), staly = szuk === 'a' ? 'b' : 'a', bezR = el('bezR').checked;
+    const prost = ksztalt() === 'p', szuk = szukany(), oba = szuk === 'ab', staly = szuk === 'a' ? 'b' : 'a', bezR = el('bezR').checked;
     el('rmax').disabled = bezR;
     document.querySelectorAll('.wymiar').forEach(e => { e.hidden = !prost; });
-    if (szuk) el('w-' + szuk).hidden = true;
+    [...szuk].forEach(p => { el('w-' + p).hidden = true; });
     el('w-na-wymiar').hidden = !prost || !!szuk;
-    el('w-dobor').hidden = !szuk;
+    el('w-dobor').hidden = szuk.length !== 1;
+    el('w-propozycja').hidden = !oba;
     el('w-podpowiedz-k').hidden = !!material();
     zapisz();
 
@@ -67,7 +68,7 @@
     const L = el('dlugosc').value.trim() ? czytaj('dlugosc', dodatnia, bledy, 'blad_dodatnia') : null;
     const bok = x => x >= Powietrze.BOK_MIN && x <= Powietrze.BOK_MAX;
     // Szukany bok na razie najmniejszy z szeregu (do zakresu k), po doborze – właściwy.
-    const czytajBok = p => !prost ? null : p === szuk ? szereg().boki[0] : czytaj(p, bok, bledy, 'ka_blad_bok');
+    const czytajBok = p => !prost ? null : szuk.includes(p) ? szereg().boki[0] : czytaj(p, bok, bledy, 'ka_blad_bok');
     let a = czytajBok('a'), b = czytajBok('b');
     // Zakres wzoru Colebrooka-White’a: k do 5% najmniejszej liczonej średnicy.
     const dMin = Math.min(szereg().okragle[0], prost && bok(a) && bok(b) ? Powietrze.srednicaHydrauliczna(a, b) : Infinity);
@@ -114,8 +115,9 @@
     let liczony, pozycje; // kanał do wzorów i przekroje do rysunku
     if (prost) {
       const nazwij = (x, y) => `${fmt(x, x % 1 ? 1 : 0)}×${fmt(y, y % 1 ? 1 : 0)}`.replace(/\s/g, '');
-      const ile = szuk === 'a' ? b : a, bw = szuk ? Powietrze.dobierzBok(V, ile, szereg().boki, k, w, vMax, RMax) : null;
+      const ile = szuk === 'a' ? b : a, bw = oba ? Powietrze.dobierzKanal(V, szereg().boki, k, w, vMax, RMax) : szuk ? Powietrze.dobierzBok(V, ile, szereg().boki, k, w, vMax, RMax) : null;
       const n = szuk ? bw.wiersze.length : 0, jest = szuk && bw.wybrany >= 0, nr = jest ? bw.wybrany : n - 1;
+      if (oba) { a = bw.wiersze[nr].a; b = bw.wiersze[nr].b; }
       if (szuk === 'a') a = bw.wiersze[nr].bok;
       if (szuk === 'b') b = bw.wiersze[nr].bok;
       const p = ocen(Powietrze.prostokatny(V, a, b, k, w)), ok = p.okV && p.okR, nazwa = nazwij(a, b);
@@ -124,19 +126,25 @@
       const dane = { bok: szuk, staly: staly, ile: poPolsku(ile), limity: limity, kanal: nazwa, co: ponad(p), min: szuk && bw.minimum };
       const naglowek = !szuk ? [t(ok ? 'ka_miesci' : 'ka_przekracza', dane), opis(p)]
         : jest ? [t('ka_wynik_bok', dane), opis(p)].concat(bw.minimum && bw.minimum < bw.wiersze[nr].bok ? t('ka_minimum', dane) : [])
-          : [t('ka_brak_bok', dane), t(bw.minimum ? 'ka_brak_bok_min' : 'ka_brak_bok_rada', dane)];
+          : oba ? [t('ka_brak_kanalu', dane), t('ka_brak_kanalu_rada')] : [t('ka_brak_bok', dane), t(bw.minimum ? 'ka_brak_bok_min' : 'ka_brak_bok_rada', dane)];
       F.pokazWynik([...naglowek, d ? t('ka_zamiennik', { d: d.rura.nazwa, limity: limity }) : t('ka_brak_zamiennika', { limity: limity }),
         ...(szuk && !jest ? [] : [t('ka_rownowazna', { d: Math.round(de) })])], !ok);
       const rola = t(!szuk ? 'ka_podany' : jest ? 'ka_dobrany' : 'ka_najwiekszy');
-      if (szuk) {
+      const proporcje = (x, y) => Math.max(x, y) / Math.min(x, y);
+      if (oba) {
+        bw.wiersze.forEach((x, i) => {
+          const ten = jest && i === nr, s = proporcje(x.a, x.b);
+          wiersz(nazwij(x.a, x.b), x, (ten ? [rola] : []).concat(t('ka_proporcje', { x: fmt(s, s % 1 ? 1 : 0) })), ten ? 'dobrana' : '');
+        });
+      } else if (szuk) {
         const od = wszystkie ? 0 : Math.max(0, Math.min((jest ? nr : n) - ILE / 2, n - ILE));
         bw.wiersze.slice(od, wszystkie ? n : od + ILE).forEach(x => {
           const ten = jest && x === bw.wiersze[nr];
           wiersz(szuk === 'a' ? nazwij(x.bok, b) : nazwij(a, x.bok), x, ten ? [rola] : [], ten ? 'dobrana' : '');
         });
         el('wszystkie').textContent = t(wszystkie ? 'ka_mniej' : 'ka_wszystkie_boki', { n: n });
-        const x = Math.max(a, b) / Math.min(a, b);
-        if (jest && x > 4) akapit('uwaga', t('ka_uwaga_proporcje', { x: fmtLimit(x, x % 1 ? 1 : 0, 4) }));
+        const x = proporcje(a, b);
+        if (jest && x > Powietrze.PROPORCJA) akapit('uwaga', t('ka_uwaga_proporcje', { x: fmtLimit(x, x % 1 ? 1 : 0, Powietrze.PROPORCJA) }));
       } else {
         wiersz(nazwa, p, [rola], 'podany');
         if (d) wiersz(d.rura.nazwa, d, [t('ka_rola_zamiennik')]);
@@ -157,7 +165,7 @@
         stan: x === d ? 'dobrana' : x.okV && x.okR ? 'wieksza' : 'zamala' }));
       el('wszystkie').textContent = t(wszystkie ? 'ka_mniej' : 'ka_wszystkie', { n: n });
     }
-    el('wszystkie').hidden = prost && !szuk;
+    el('wszystkie').hidden = prost && (!szuk || oba);
     document.dispatchEvent(new CustomEvent('wynik', { detail: { ksztalt: ksztalt(), pozycje: pozycje } }));
 
     // Ostrzeżenia
@@ -170,7 +178,8 @@
     akapit('obliczenia', t('ka_powietrze', { t: fmt(temp, 1), rho: fmt(w.rho, 3), mu: fmt(w.mu * 1000, 4), ni: fmt(ni * 1e6, 2) }));
     wzor(`ρ = p / (287,05·T) = 101325 / (287,05·${fmt(temp + 273.15, 2)}) = ${fmt(w.rho, 3)} kg/m³`);
     akapit('obliczenia', t('ka_dla', { kanal: p.nazwa }));
-    if (szuk) akapit('obliczenia', t('ka_dobor_opis', { bok: szuk, staly: staly, ile: poPolsku(szuk === 'a' ? b : a), limity: limity }));
+    if (oba) akapit('obliczenia', t('ka_propozycja_opis', { limity: limity }));
+    else if (szuk) akapit('obliczenia', t('ka_dobor_opis', { bok: szuk, staly: staly, ile: poPolsku(szuk === 'a' ? b : a), limity: limity }));
     if (prost) {
       wzor(`v = V / (a·b) = ${m3s} / (${fmt(a / 1000, 3)}·${fmt(b / 1000, 3)}) = ${fmtLimit(p.v, 3, vMax)} m/s`);
       wzor(`d_h = 2·a·b / (a + b) = 2·${fmt(a / 1000, 3)}·${fmt(b / 1000, 3)} / (${fmt(a / 1000, 3)} + ${fmt(b / 1000, 3)}) = ${fmt(dm, 4)} m`);
@@ -203,7 +212,7 @@
     try { s = JSON.parse(localStorage.getItem(PAMIEC)); } catch (e) { /* jw. */ }
     if (!s || typeof s !== 'object') s = {};
     if (s.ksztalt === 'p') document.querySelector('input[name=ksztalt][value=p]').checked = true;
-    if (s.szukaj === 'a' || s.szukaj === 'b') document.querySelector(`input[name=szukaj][value=${s.szukaj}]`).checked = true;
+    if (['a', 'b', 'ab'].includes(s.szukaj)) document.querySelector(`input[name=szukaj][value=${s.szukaj}]`).checked = true;
     el('bezR').checked = s.bezR === true;
     listaMaterialow();
     // Nieznana pozycja listy albo brak pola w starym zapisie → zostaje wartość domyślna.

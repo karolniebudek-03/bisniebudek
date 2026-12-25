@@ -7,7 +7,7 @@
 })(typeof self !== 'undefined' ? self : this, function (Hydraulika) {
   'use strict';
 
-  const P = 101325, T_MIN = -40, T_MAX = 100, BOK_MIN = 50, BOK_MAX = 10000;
+  const P = 101325, T_MIN = -40, T_MAX = 100, BOK_MIN = 50, BOK_MAX = 10000, PROPORCJA = 4;
 
   // Powietrze suche: gęstość z równania stanu gazu, lepkość dynamiczna wg Sutherlanda. Poza zakresem zwraca null.
   function powietrze(t) {
@@ -57,6 +57,26 @@
     return { wiersze: wiersze, wybrany: i, minimum: minimum };
   }
 
-  return { BOK_MIN: BOK_MIN, BOK_MAX: BOK_MAX, dobierzBok: dobierzBok, T_MIN: T_MIN, T_MAX: T_MAX, powietrze: powietrze, srednicaHydrauliczna: srednicaHydrauliczna,
+  // Oba boki szukane (a ≥ b, a/b ≤ PROPORCJA). Dla każdej wysokości b najmniejszy pasujący bok a, bez kanałów,
+  // od których inny pasujący jest mniejszy w obu wymiarach. Wybrany ma najmniejszy obwód, czyli najmniej blachy;
+  // przy równym obwodzie – bliższy kwadratu. Gdy nic nie pasuje: największy kanał i wybrany -1.
+  function dobierzKanal(V, boki, k, w, vMax, RMax) {
+    const rosnaco = boki.slice().sort((x, y) => x - y), wiersze = [];
+    const licz = (a, b) => {
+      const p = prostokatny(V, a, b, k, w);
+      return Object.assign({ a: a, b: b, okV: p.v <= vMax, okR: p.R <= RMax }, p);
+    };
+    rosnaco.forEach(b => {
+      const x = rosnaco.filter(a => a >= b && a <= PROPORCJA * b).map(a => licz(a, b)).find(p => p.okV && p.okR);
+      if (x && !wiersze.some(y => y.a <= x.a && y.b <= x.b)) wiersze.push(x);
+    });
+    const maks = rosnaco[rosnaco.length - 1];
+    if (!wiersze.length) return { wiersze: [licz(maks, maks)], wybrany: -1, minimum: null };
+    let i = 0;
+    wiersze.forEach((x, j) => { if (x.a + x.b <= wiersze[i].a + wiersze[i].b) i = j; });
+    return { wiersze: wiersze, wybrany: i, minimum: null };
+  }
+
+  return { PROPORCJA: PROPORCJA, dobierzKanal: dobierzKanal, BOK_MIN: BOK_MIN, BOK_MAX: BOK_MAX, dobierzBok: dobierzBok, T_MIN: T_MIN, T_MAX: T_MAX, powietrze: powietrze, srednicaHydrauliczna: srednicaHydrauliczna,
     srednicaRownowazna: srednicaRownowazna, okragly: okragly, prostokatny: prostokatny, dobierz: dobierz };
 });

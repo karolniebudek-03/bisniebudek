@@ -81,6 +81,7 @@ details { margin: 14px 0 0; } summary { cursor: pointer; font-weight: 600; } #ob
 .kanal { fill: none; stroke: #fff; stroke-width: 2; } .kanal.dobrana { fill: var(--roz); } .kanal.wieksza { fill: #193250; } .kanal.zamala { stroke: #a9c2da; stroke-width: 1.5; } .kanal.rownowazna { stroke-width: 1.4; stroke-dasharray: 5 4; }
 .wymiarowa, .pomocnicza { fill: none; stroke: #c3d6e8; stroke-width: .8; } .wymiarowa.wewnatrz { stroke: var(--bordo); }
 #szereg .wymiarOpis { font-size: 15px; font-style: italic; } #szereg .wymiarOpis.wewnatrz { fill: var(--bordo); }
+#w-szukaj { display: grid; grid-template-columns: max-content max-content; gap: 4px 22px; }
 /* „mm” jest zarazem listą wymiarów typowych: prawdziwa lista leży na nim przezroczysta */
 .pole > .typowe { position: relative; } .typowe:hover { background: #e6eff7; } .typowe:focus-within { outline: 2px solid var(--tekst); outline-offset: 2px; }
 .typowe::after { content: ""; pointer-events: none; position: absolute; right: 3px; top: 50%; width: 6px; height: 6px; margin-top: -4px; border: solid var(--tekst); border-width: 0 1.6px 1.6px 0; transform: rotate(45deg) scale(.85); }
